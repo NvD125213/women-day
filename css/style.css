@@ -1,54 +1,222 @@
 body {
-  /* 爱心跳动,抖音ID:不吃蟹黄 作品参考bootstrapmb,引入three基于canvas制作 */
-  /* background: rgb(0, 0, 0); */
   overflow: hidden;
   margin: 0;
-  background-color: #ff1e7c;
-
-  background: linear-gradient(rgba(255, 255, 255, 0.77), rgba(255, 39, 125, 0.84)), url('./img/background.jpg');
-
-  
+  background-color: #0a0a0a;
+  background: #0a0a0a;
 }
 
 canvas {
   background: transparent !important;
-  display: block;   /* canvas को पूरे स्क्रीन पर फैलाने के लिए */
+  display: block; /* canvas को पूरे स्क्रीन पर फैलाने के लिए */
 }
-
 
 .title {
-  position: absolute;
-  bottom: -32px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-shadow: 0 0 20px white;
-  text-shadow: 0 0 20px white;
-  letter-spacing: 4px;
-  padding-bottom: 67px;
-  text-transform: uppercase;
+  position: relative;
+  margin: 0 auto 1.5rem;
+  letter-spacing: 2px;
+  padding: 0 1rem;
   font-weight: 700;
-  font-size: 2.2rem;
-  color: #29181d;
+  font-size: 1.15rem;
+  color: #fff;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  line-height: 1.5;
+  /* Phát sáng mạnh để dễ đọc */
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px rgba(255, 255, 255, 0.9),
+    0 0 32px rgba(255, 48, 197, 0.8),
+    0 0 48px rgba(255, 30, 124, 0.7),
+    0 0 64px rgba(255, 30, 124, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: typing-blink 0.8s step-end infinite;
+  color: #ff30c5;
+  text-shadow: 0 0 12px #ff30c5;
+}
 
+@keyframes typing-blink {
+  50% { opacity: 0; }
+}
 
 #copy {
-  position: fixed;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  margin-top: auto;
+  padding-bottom: 1.5rem;
   font-size: 1rem;
 }
 
 #copy a {
   text-decoration: none;
-  color: #191919d7;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-  #copy p {
-  color: #fff6f9;
+#copy a:hover {
+  color: #ff30c5;
+}
+
+#copy p {
+  color: rgba(255, 255, 255, 0.85);
   text-align: center;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* ===== Background grid & cursor từ img-background ===== */
+#img-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#img-bg-layer .content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#img-bg-layer .grid {
+  pointer-events: none;
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  display: grid;
+  grid-template-columns: repeat(50, 2%);
+  grid-template-rows: repeat(50, 2%);
+}
+
+#img-bg-layer .grid__item {
+  position: relative;
+  opacity: 0.4;
+}
+
+#img-bg-layer .grid--img .grid__item {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+#img-bg-layer .grid__item-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: 50% 50%;
+  z-index: 100;
+  transition: opacity 0.5s ease-in-out;
+}
+
+#img-bg-layer .grid--img .grid__item-img {
+  flex: none;
+  width: calc(100% + 100px);
+  height: calc(100% + 100px);
+  will-change: transform;
+}
+
+#img-bg-layer .grid__item-img:hover {
+  opacity: 1 !important;
+}
+
+#img-bg-layer .pos-1 { grid-area: 10 / 1 / 26 / 7; }
+#img-bg-layer .pos-2 { grid-area: 1 / 18 / 9 / 27; }
+#img-bg-layer .pos-3 { grid-area: 1 / 36 / 14 / 42; }
+#img-bg-layer .pos-4 { grid-area: 13 / 11 / 32 / 18; }
+#img-bg-layer .pos-5 { grid-area: 17 / 32 / 32 / 38; }
+#img-bg-layer .pos-6 { grid-area: 20 / 46 / 28 / 51; }
+#img-bg-layer .pos-7 { grid-area: 43 / 1 / 51 / 10; }
+#img-bg-layer .pos-8 { grid-area: 38 / 14 / 46 / 22; }
+#img-bg-layer .pos-9 { grid-area: 40 / 26 / 51 / 32; }
+#img-bg-layer .pos-10 { grid-area: 37 / 39 / 48 / 47; }
+
+/* Loader khi preload ảnh (body.loading bên trong html.js) */
+.js .loading::before,
+.js .loading::after {
+  content: "";
+  position: fixed;
+  z-index: 9999;
+}
+
+.js .loading::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.js .loading::after {
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  opacity: 0.6;
+  background: #ff1e7c;
+  animation: imgBgLoader 0.7s linear infinite alternate forwards;
+}
+
+@keyframes imgBgLoader {
+  to {
+    opacity: 1;
+    transform: scale3d(0.5, 0.5, 1);
   }
+}
+
+/* Custom cursor (desktop) */
+.cursor {
+  display: none;
+}
+
+@media (any-pointer: fine) {
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  .cursor__inner {
+    fill: none;
+    stroke: #6b5537;
+    stroke-width: 1px;
+  }
+}
+
+/* Nội dung love (title, copy) nổi trên background - lời chúc đẩy xuống dưới */
+.love-content {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2rem 1rem 4rem;
+  padding-top: 40%;
+  box-sizing: border-box;
+}
+
+.love-content .title,
+.love-content #copy {
+  pointer-events: auto;
+}
